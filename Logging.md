@@ -65,6 +65,45 @@ On **log01**
     ./splunk start --accept-license #remember password
     ./splunk enable boot-start
     exit
+    
     sudo firewall-cmd --permanent --add-port=8000/tcp
     sudo firewall-cmd --reload
     sudo firewall-cmd --list-all
+
+## Data in Splunk
+
+Login to Splunk on **rw01** 
+
+Go to: Settings > Data Inputs > Files and Directories > New Local File and Directory  
+- File or Directory: /var/log/remote-syslog  
+- Select OS type: linux_messages_syslog
+- Segment in path: 4
+- New index: remote-syslog
+
+## SSH login on fw01
+
+    config
+    set service ssh listen-address 10.0.17.119
+    commit
+    save
+
+## PuTTY SSH
+
+Jump box for external SSH:
+- SSH: 192.168.4.31:2222
+- Web: http://192.168.4.31:8080/sec350  
+Jump box for internal SSH:
+- SSH: 10.0.17.3
+- Web: http://10.0.17.3/sec350
+
+Enter the external SSH in PuTTY and login to cyber.local account
+
+    ssh vyos@10.0.17.119 #login to fw01, _enter password incorrectly at least once_
+    ssh [name]@172.16.50.3 #login to web01, _enter password incorrectly at least once_
+    logger -t SEC350 test
+
+Find log on splunk on **rw01**
+
+# Change timezone on fw01
+
+    sudo timedatectl set-timezone America/New_York
