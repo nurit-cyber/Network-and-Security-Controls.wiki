@@ -19,8 +19,8 @@ On **web01**, test
 
 Find the logged file on **log01**
 
-   ls -lR --color /var/log/remote-syslog
-   cat /var/log/remote-syslog/web01-[name]/[date].SEC350.log
+    ls -lR --color /var/log/remote-syslog
+    cat /var/log/remote-syslog/web01-[name]/[date].SEC350.log
 
 ## Authpriv logging
 ### WEB01
