@@ -105,15 +105,14 @@ Enable and start squid
 
 ## FW1 - Firewall Rules for PROXY01
 
+    set firewall name LAN-to-DMZ rule 20 action accept
+    set firewall name LAN-to-DMZ rule 20 description "PROXY01 INBOUND"
+    set firewall name LAN-to-DMZ rule 20 destination address 172.16.50.4
+    set firewall name LAN-to-DMZ rule 20 destination port 3128
+    set firewall name LAN-to-DMZ rule 20 protocol tcp
 
-   set firewall name LAN-to-DMZ rule 20 action accept
-   set firewall name LAN-to-DMZ rule 20 description "PROXY01 INBOUND"
-   set firewall name LAN-to-DMZ rule 20 destination address 172.16.50.4
-   set firewall name LAN-to-DMZ rule 20 destination port 3128
-   set firewall name LAN-to-DMZ rule 20 protocol tcp
-
-   set firewall name DMZ-to-WAN rule 20 action accept
-   set firewall name DMZ-to-WAN rule 20 description "PROXY01 OUTBOUND"
-   set firewall name DMZ-to-WAN rule 20 protocol tcp
-   set firewall name DMZ-to-WAN rule 20 source address 172.16.50.4
+    set firewall name DMZ-to-WAN rule 20 action accept
+    set firewall name DMZ-to-WAN rule 20 description "PROXY01 OUTBOUND"
+    set firewall name DMZ-to-WAN rule 20 protocol tcp
+    set firewall name DMZ-to-WAN rule 20 source address 172.16.50.4
 
